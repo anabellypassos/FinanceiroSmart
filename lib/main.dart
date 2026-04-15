@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'theme/app_colors.dart';
-
-void main() {
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+Future<void> main() async {
   runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'SUA_URL_DO_SUPABASE',
+    anonKey: 'SUA_ANON_KEY',
+  );
+  runApp(ProviderScope(child: MyApp())); // ProviderScope é essencial para o Riverpod
 }
 
 class MyApp extends StatelessWidget {
